@@ -3,7 +3,7 @@
 Uses most secure Apache Camel library; Enhances one response from LLM to another LLM (i.e. double checks)
 increases response precision. Then responds to user.  Camel used for orchestrating.
 
-Alos uses Java 21 that is needed to run most secure Apache Camel library as of date (Dec 2026).
+Also uses Java 21 that is needed to run most secure Apache Camel library as of date (Dec 2026).
 
 - Java 21 (Java 25 also supported; code targets Java 21), Maven 3.9+, Node.js 22.12+ in the 22.x line, npm.
 - Access to Maven Central and npm registry for the first dependency install.
