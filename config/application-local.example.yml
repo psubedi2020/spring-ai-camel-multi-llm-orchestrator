@@ -1,0 +1,8 @@
+llm:
+  mode: live
+  first:
+    url: http://localhost:11434/v1/chat/completions
+    model: llama3.2:3b
+  second:
+    url: http://localhost:11434/v1/chat/completions
+    model: qwen2.5:3b

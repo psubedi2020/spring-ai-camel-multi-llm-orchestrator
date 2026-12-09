@@ -1,0 +1,15 @@
+{
+ "$schema": "./node_modules/@angular/cli/lib/config/schema.json", "version": 1,
+ "projects": {"llm-orchestrator-ui": {"projectType":"application", "root":"", "sourceRoot":"src", "architect": {
+  "build": {"builder":"@angular/build:application", "options":{"browser":"src/main.ts", "index":"src/index.html", "tsConfig":"tsconfig.app.json", "styles":["src/styles.css"], "outputPath":"dist/llm-orchestrator-ui"}, "configurations":{"production":{"optimization":true,"outputHashing":"all"},"development":{"optimization":false,"sourceMap":true}},"defaultConfiguration":"production"},
+  "serve": {"builder":"@angular/build:dev-server", "configurations":{"development":{"buildTarget":"llm-orchestrator-ui:build:development"},"production":{"buildTarget":"llm-orchestrator-ui:build:production"}},"defaultConfiguration":"development"}
+}
+}
+},
+"cli": {
+"analytics": false,
+"cache": {
+  "enabled": false
+}
+}
+}

@@ -1,0 +1,12 @@
+# Copy to application.local.yml if you want an external config file.
+# Set model IDs that your API account supports for Chat Completions.
+llm:
+  mode: live
+  first:
+    url: ${LLM1_URL:https://api.openai.com/v1/chat/completions}
+    model: ${LLM1_MODEL:gpt-4.1-mini}
+    api-key: ${LLM1_API_KEY}
+  second:
+    url: ${LLM2_URL:https://api.openai.com/v1/chat/completions}
+    model: ${LLM2_MODEL:chat-latest}
+    api-key: ${LLM2_API_KEY}

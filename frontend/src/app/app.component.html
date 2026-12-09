@@ -1,0 +1,20 @@
+<main>
+  <header><span class="eyebrow">JAVA 21 · SPRING BOOT · APACHE CAMEL</span><h1>LLM Orchestrator</h1><p>Generate an answer with one model. Review and refine it with another.</p></header>
+  <section class="pipeline" aria-label="Orchestration stages"><span>Prompt</span><b>→</b><span>Model 1 · Generate</span><b>→</b><span>Model 2 · Review</span></section>
+  <form (ngSubmit)="submit()" class="panel">
+    <label for="prompt">Your prompt</label>
+    <textarea id="prompt" name="prompt" rows="6" required maxlength="12000" [ngModel]="prompt()" (ngModelChange)="prompt.set($event)" placeholder="Explain the Apache Camel dead letter channel with an example."></textarea>
+    <div class="actions"><small>{{ prompt().length }} / 12,000</small><button type="submit" [disabled]="busy() || !prompt().trim() || prompt().length > 12000">{{ busy() ? 'Running both models…' : 'Run pipeline' }}</button></div>
+    <p class="note">In live mode, your prompt and the first answer are sent to the configured providers. Do not submit confidential information.</p>
+  </form>
+  @if (busy()) { <p role="status" class="panel">Waiting for both sequential model calls. Each provider has a configurable timeout.</p> }
+  @if (error()) { <p role="alert" class="panel error">{{ error() }}</p> }
+  @if (result(); as r) {
+    <div class="meta" role="status">Mode: {{ r.mode }} · Total: {{ r.elapsedMs }} ms</div>
+    @if (r.mode === 'mock') { <p class="note">Mock mode — these are simulated answers, not actual LLM inference.</p> }
+    <section class="answers">
+      <article class="panel"><span class="eyebrow">01 · GENERATOR</span><h2>{{ r.first.model }}</h2><small>{{ r.first.elapsedMs }} ms</small><div class="answer">{{ r.first.text }}</div></article>
+      <article class="panel reviewed"><span class="eyebrow">02 · REVIEWER</span><h2>{{ r.second.model }}</h2><small>{{ r.second.elapsedMs }} ms</small><div class="answer">{{ r.second.text }}</div></article>
+    </section>
+  }
+</main>
